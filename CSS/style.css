@@ -1,0 +1,103 @@
+/* ========== THEME COLORS ========== */
+:root{--bg:#0b1220;--surface:#111b30;--ink:#e6ecf7;--muted:#97a6c0;--line:#22304a;--accent:#7aa7ff;--accent-ink:#0b1220;--soft:#17274a;--shadow:0 1px 2px rgba(0,0,0,.3)}
+[data-theme=light]{--bg:#f6f8fb;--surface:#fff;--ink:#0f172a;--muted:#55627a;--line:#dde3ec;--accent:#1d4ed8;--accent-ink:#fff;--soft:#e8eefc;--shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.05)}
+/* ========== BASE ========== */
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;transition:background .2s,color .2s}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.15}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+/* ========== HEADER / NAVIGATION ========== */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:16px;list-style:none;padding:0}
+nav ul a{text-decoration:none;color:var(--muted);font-size:.9rem}
+nav ul a:hover{color:var(--accent)}
+.tools{display:flex;gap:8px}
+.tools button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:6px;font:inherit;font-size:.88rem;cursor:pointer}
+#menu{display:none}
+/* ========== SECTIONS (shared) ========== */
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:28px;position:relative;padding-bottom:14px}
+section h2::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:4px;border-radius:2px;background:var(--accent)}
+/* ========== HOME / HERO ========== */
+#home{padding:90px 0 80px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.hero-photo{display:flex;justify-content:center}
+.status{display:inline-block;font-size:.88rem;font-weight:500;color:var(--accent);background:var(--soft);padding:5px 14px;border-radius:99px;margin-bottom:20px}
+#home h1{font-size:clamp(2rem,5.6vw,3.6rem);font-weight:800;letter-spacing:-.02em;max-width:20ch}
+#home .role{font-size:1.25rem;color:var(--accent);margin:16px 0 12px;font-weight:500}
+#home p.lead{max-width:58ch;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:500;border:2px solid var(--accent);transition:background .15s}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.ghost{color:var(--accent)}
+.btn.ghost:hover{background:var(--soft)}
+/* ========== ABOUT ========== */
+.about{max-width:68ch}
+.photo{width:240px;height:300px;border-radius:16px;object-fit:cover;border:1px solid var(--line);box-shadow:var(--shadow)}
+.about p+p{margin-top:12px}
+.motto{margin-top:18px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:var(--accent)}
+/* ========== JOURNEY ========== */
+.timeline{border-left:2px solid var(--line);padding-left:26px;display:grid;gap:22px;margin-left:6px}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow)}
+.step::before{content:"";position:absolute;left:-36px;top:26px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.step.now{border-color:var(--accent)}
+.step time{font-size:.88rem;color:var(--accent);font-weight:500}
+.step h3{font-size:1.2rem;margin:2px 0 4px}
+.step p{color:var(--muted);max-width:64ch}
+.step .sub{font-size:.85rem;font-weight:500;color:var(--muted);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin-top:10px}
+.chips li{background:var(--soft);padding:4px 12px;border-radius:99px;font-size:.88rem}
+/* ========== SKILLS, PROJECTS, CARDS ========== */
+.skills,.projects,.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+.card h3{font-size:1.1rem}
+.project{display:flex;flex-direction:column;gap:10px}
+.project p{color:var(--muted);font-size:.95rem;flex:1}
+.project .chips{margin-top:0}
+.links{display:flex;gap:16px;font-size:.92rem;font-weight:500}
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.profile{text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.profile:hover{border-color:var(--accent)}
+/* ========== CODING PROFILES ========== */
+.logo-tile{flex:none;width:44px;height:44px;border-radius:10px;background:var(--soft);color:var(--ink);display:grid;place-items:center}
+.logo-tile svg{width:24px;height:24px}
+.profile{display:flex;align-items:center;gap:14px}
+.profile .t{min-width:0}
+.profile strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem}
+.profile span{font-size:.88rem;color:var(--muted)}
+/* ========== CERTIFICATIONS ========== */
+.cert p{font-size:.9rem;color:var(--muted);margin:4px 0 12px}
+.also{margin-top:22px;color:var(--muted);font-size:.95rem}
+/* ========== CONTACT ========== */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.contact-intro{margin-bottom:20px;color:var(--muted);max-width:46ch}
+.contact-list{list-style:none;padding:0;display:grid;gap:12px}
+.contact-list a{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.contact-list a:hover{border-color:var(--accent)}
+.contact-list .icon{flex:none;width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.contact-list svg{width:22px;height:22px}
+.contact-list .text{min-width:0;overflow-wrap:anywhere}
+.contact-list small{display:block;font-size:.78rem;color:var(--muted);line-height:1.3}
+.contact-list strong{font-weight:500;font-size:.95rem}
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+.form-card h3{font-size:1.1rem;margin-bottom:14px}
+form{display:grid;gap:12px}
+label{font-size:.9rem;font-weight:500}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:4px}
+button.btn{font:inherit;cursor:pointer;font-weight:500}
+/* ========== FOOTER ========== */
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
+/* ========== RESPONSIVE ========== */
+@media (max-width:860px){
+ #menu{display:block}
+ nav ul{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--bg);padding:12px 20px;border-bottom:1px solid var(--line)}
+ nav ul.open{display:flex}
+}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:28px}.hero-photo{order:-1;justify-content:flex-start}.contact{grid-template-columns:1fr}.photo{width:180px;height:225px}#home{padding:56px 0 64px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
